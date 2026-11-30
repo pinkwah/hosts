@@ -7,7 +7,7 @@
 
 let
 
-  package = pkgs.nextcloud34;
+  package = pkgs.nextcloud35;
   cfg = config.services.nextcloud;
   dataDir = "${cfg.home}/data";
   mountUnit = "${utils.escapeSystemdPath dataDir}.mount";
