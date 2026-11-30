@@ -26,6 +26,11 @@ in
         }
 
         rule {
+          source_labels = ["__journal_priority"]
+          target_label = "priority_number"
+        }
+
+        rule {
           source_labels = ["__journal__hostname"]
           target_label = "hostname"
         }
