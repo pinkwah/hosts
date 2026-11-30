@@ -6,9 +6,6 @@
   imports = [
     ./hardware-configuration.nix
     ./servers/authentik.nix
-    ./servers/collabora.nix
-    ./servers/memos.nix
-    ./servers/nextcloud.nix
   ];
 
   nixpkgs = {
@@ -17,6 +14,8 @@
 
   boot.tmp.cleanOnBoot = true;
   zramSwap.enable = true;
+
+  security.acme.acceptTerms = true;
 
   users = {
     users = {

@@ -98,7 +98,7 @@ in
 
   services = {
     alloy = {
-      enable = true;
+      enable = false;
     };
 
     loki = {

@@ -173,6 +173,7 @@ in
   security = {
     acme = {
       acceptTerms = true;
+      defaults.email = "letsencrypt@zohar.no";
     };
   };
 

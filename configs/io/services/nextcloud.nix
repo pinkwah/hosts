@@ -15,27 +15,11 @@ let
 in
 {
   services = {
-    collabora-online = {
+    onlyoffice = {
       enable = true;
+      hostname = "localhost";
 
-      settings = {
-        ssl = {
-          enable = false;
-          termination = true;
-        };
-
-        net = {
-          listen = "loopback";
-          post_allow.host = [ "::1" ];
-        };
-
-        storage.wopi = {
-          "@allow" = true;
-          host = [ "sky.zohar.no" ];
-        };
-
-        server_name = "collabora.zohar.no";
-      };
+      securityNonceFile = config.sops.secrets.onlyoffice-nonce.path;
     };
 
     nextcloud = {
@@ -60,7 +44,6 @@ in
 
       config = {
         dbtype = "pgsql";
-        adminuser = null;
       };
     };
 
@@ -108,5 +91,12 @@ in
     requires = [ mountUnit ];
   };
 
-  sops.secrets.nextcloud-cifs-credentials = { };
+  sops.secrets = {
+    nextcloud-cifs-credentials = { };
+
+    onlyoffice-nonce = {
+      owner = "nginx";
+    };
+  };
+
 }

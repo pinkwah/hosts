@@ -2,8 +2,8 @@
   description = "Configurations for my hosts";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    # nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
 
     deploy-rs = {
@@ -52,7 +52,7 @@
         imports = [ inputs.treefmt-nix.flakeModule ];
 
         perSystem =
-          { pkgs, system, ... }:
+          { pkgs, ... }:
           {
             devShells.default = pkgs.mkShell {
               packages = with pkgs; [
@@ -65,7 +65,7 @@
                 zstd
 
                 # inputs.hcloud-upload-image.packages.${system}.default
-                inputs.deploy-rs.packages.${system}.default
+                deploy-rs
               ];
 
               shellHook = ''
@@ -88,6 +88,10 @@
           nixosConfigurations = {
             phobos = import ./configs/phobos { inherit self inputs; };
             io = import ./configs/io { inherit self inputs; };
+          };
+
+          nixosModules.default = {
+
           };
 
           deploy.nodes.phobos = {
