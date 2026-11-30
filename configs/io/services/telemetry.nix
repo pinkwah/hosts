@@ -11,8 +11,6 @@ in
 {
   environment.etc."alloy/config.alloy" = {
     enable = true;
-    user = "alloy";
-    group = "alloy";
     text = ''
       loki.relabel "journal" {
         forward_to = []
@@ -23,13 +21,33 @@ in
         }
 
         rule {
-          source_labels = ["__journal__priority_keyword"]
+          source_labels = ["__journal_priority_keyword"]
           target_label = "priority"
         }
 
         rule {
           source_labels = ["__journal__hostname"]
           target_label = "hostname"
+        }
+
+        rule {
+          source_labels = ["__journal__pid"]
+          target_label = "pid"
+        }
+
+        rule {
+          source_labels = ["__journal__uid"]
+          target_label = "uid"
+        }
+
+        rule {
+          source_labels = ["__journal__comm"]
+          target_label = "command"
+        }
+
+        rule {
+          source_labels = ["__journal__transport"]
+          target_label = "transport"
         }
       }
 
@@ -91,14 +109,9 @@ in
     '';
   };
 
-  users.groups.alloy.members = [
-    "adm"
-    "systemd-journal"
-  ];
-
   services = {
     alloy = {
-      enable = false;
+      enable = true;
     };
 
     loki = {
@@ -205,6 +218,9 @@ in
   systemd.services = {
     alloy = {
       requiredBy = [ "prometheus.service" ];
+      serviceConfig = {
+        SupplementaryGroups = "adm systemd-journal";
+      };
     };
 
     grafana = {

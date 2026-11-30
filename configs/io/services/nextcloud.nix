@@ -35,7 +35,7 @@ in
           contacts
           deck
           notes
-          richdocuments
+          onlyoffice
           tasks
           user_oidc
           ;
@@ -52,8 +52,14 @@ in
         forceSSL = true;
         enableACME = true;
 
+        # extraConfig = ''
+        #   reverse_proxy http://127.0.0.1:${toString config.services.onlyoffice.port} {
+        #     header_up X-Forwarded-Proto https
+        #   }
+        # '';
+
         locations."/" = {
-          proxyPass = "http://[::1]:${toString config.services.collabora-online.port}";
+          proxyPass = "http://127.0.0.1:${toString config.services.onlyoffice.port}";
           proxyWebsockets = true;
         };
       };
