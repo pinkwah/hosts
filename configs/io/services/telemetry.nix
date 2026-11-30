@@ -187,6 +187,10 @@ in
       };
     };
 
+    tempo = {
+      enable = true;
+    };
+
     nginx.virtualHosts.${domain} = {
       addSSL = true;
       enableACME = true;

@@ -141,11 +141,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794167451,
-        "narHash": "sha256-+UT3H0WHlOu+p/gJ8Y2ROrQSq9R9V8CtOGwy52Crf6o=",
+        "lastModified": 1796080448,
+        "narHash": "sha256-dOampQ528s4excfH7S5MV9JuCVEby8lntYYGxbKijMw=",
         "ref": "refs/heads/main",
-        "rev": "de880b6fb75cb5354f9fa45c4615dde7c3118e47",
-        "revCount": 23,
+        "rev": "3909e4190ae902e66ac9e6394569ce0aa4e89201",
+        "revCount": 25,
         "type": "git",
         "url": "ssh://git@github.com/pinkwah/katalog"
       },
