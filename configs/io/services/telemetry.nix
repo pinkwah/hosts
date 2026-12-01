@@ -189,6 +189,65 @@ in
 
     tempo = {
       enable = true;
+
+      settings = {
+        stream_over_http_enabled = true;
+        server = {
+          http_listen_port = 3200;
+          grpc_listen_port = 3201;
+        };
+
+        distributor = {
+          receivers = {
+            otlp = {
+              protocols = {
+                http.endpoint = "127.0.0.1:4318";
+                grpc.endpoint = "127.0.0.1:4317";
+              };
+            };
+          };
+        };
+
+        live_store = {
+          max_trace_idle = "10s";
+          max_block_duration = "5m";
+          max_block_bytes = 1000000;
+          shutdown_marker_dir = "/var/lib/tempo/live-store/shutdown-marker";
+          wal.path = "/var/lib/tempo/live-store/traces";
+        };
+
+        backend_scheduler = {
+          provider = {
+            compaction = {
+              compaction = {
+                compaction_window = "1h";
+                max_block_bytes = 100000000;
+                block_retention = "1h";
+                compacted_block_retention = "10m";
+              };
+            };
+          };
+        };
+
+        storage = {
+          trace = {
+            backend = "local";
+            block = {
+              bloom_filter_false_positive = 0.05;
+            };
+            wal.path = "/var/lib/tempo/wal";
+            local.path = "/var/lib/tempo/blocks";
+            pool = {
+              max_workers = 100;
+              queue_depth = 10000;
+            };
+          };
+        };
+
+        usage_report = {
+          reporting_enabled = false;
+        };
+      };
     };
 
     nginx.virtualHosts.${domain} = {

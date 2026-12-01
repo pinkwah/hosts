@@ -100,6 +100,8 @@ let
     PAPERCLIP_ROOT_URL = "/system";
 
     TRUSTED_PROXY_IP = cfg.trustedProxy;
+
+    OTEL_EXPORTER_OTLP_ENDPOINT = "http://localhost:4318";
   }
   // lib.optionalAttrs (cfg.database.host != "/run/postgresql" && cfg.database.port != null) {
     DB_PORT = toString cfg.database.port;
