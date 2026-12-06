@@ -25,11 +25,11 @@
           }
         ];
 
-        # zfs = {
-        # zfs_command = "/run/current-system/sw/bin/zfs";
-        # mount_command = "/run/wrappers/bin/mount";
-        # umount_command = "/run/wrappers/bin/umount";
-        # };
+        zfs = {
+          zfs_command = "/run/current-system/sw/bin/zfs";
+          mount_command = "/run/wrappers/bin/mount";
+          umount_command = "/run/wrappers/bin/umount";
+        };
       };
     };
   };
