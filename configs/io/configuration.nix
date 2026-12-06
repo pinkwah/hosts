@@ -168,6 +168,15 @@ in
     tailscale = {
       enable = true;
     };
+
+    nginx = {
+      enable = true;
+
+      virtualHosts."_" = {
+        default = true;
+        extraConfig = "return 444;";
+      };
+    };
   };
 
   security = {
