@@ -122,6 +122,8 @@ in
     loki = {
       enable = true;
 
+      extraFlags = [ "-config.expand-env=true" ];
+
       configuration = {
         auth_enabled = false;
 
@@ -156,8 +158,9 @@ in
         };
 
         storage_config = {
-          filesystem = {
-            directory = "/tmp/loki/chunks";
+          aws = {
+            s3 = "http://loki:\${LOKI_S3_SECRET}@[::]:3900/loki";
+            s3forcepathstyle = true;
           };
         };
       };
@@ -279,8 +282,12 @@ in
     };
   };
 
-  sops.secrets.grafana-env-file = {
-    restartUnits = [ "grafana.service" ];
+  sops.secrets = {
+    grafana-env-file = {
+      restartUnits = [ "grafana.service" ];
+    };
+
+    loki-env = { };
   };
 
   systemd.services = {
@@ -288,6 +295,12 @@ in
       requiredBy = [ "prometheus.service" ];
       serviceConfig = {
         SupplementaryGroups = "adm systemd-journal";
+      };
+    };
+
+    loki = {
+      serviceConfig = {
+        EnvironmentFile = config.sops.secrets.loki-env.path;
       };
     };
 
